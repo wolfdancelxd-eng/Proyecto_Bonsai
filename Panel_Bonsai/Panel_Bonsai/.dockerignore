@@ -1,0 +1,6 @@
+.env
+*.env
+*.pem
+.git
+.gitignore
+README.md
