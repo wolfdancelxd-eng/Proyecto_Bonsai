@@ -1,0 +1,159 @@
+/* ---------- Encabezado ---------- */
+.principal {
+    background-image: url("../img/panel_encabezado.svg");
+    background-size: cover;
+    background-position: center;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+header h2 {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 50px;
+    margin: 0;
+}
+
+header b {
+    color: #470005f7;
+}
+
+header .bnv {
+    color: orange;
+}
+
+/* ---------- Barra de categorías ---------- */
+.categorias {
+    background-color: #000;
+    min-height: 50px;
+    padding: 5px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #fff;
+}
+
+.categorias h2 {
+    font-size: 1.1rem;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.categorias select {
+    height: 40px;
+    width: 200px;
+    margin: 0;
+}
+
+.categorias a {
+    margin-left: auto;   /* empuja el botón a la derecha */
+}
+
+/* ---------- Descripción ---------- */
+.descripcion {
+    background-color: #000d25;
+    padding: 50px;
+    color: #fff;
+    text-align: center;
+}
+
+.descripcion h3 {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ---------- Fondo de las tarjetas ---------- */
+.fondo {
+    background-image: url("../img/background_panel.svg");
+    background-size: cover;
+    background-position: center;
+    padding: 40px 20px;
+    min-height: 600px;   /* en vez de 2270px fijos */
+}
+
+/* ---------- Tarjetas ---------- */
+.fondo .card {
+    width: 100%;
+    max-width: 310px;
+    display: flex;
+    flex-direction: column;
+}
+
+.fondo .card-img-top {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.fondo .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fondo .card-title {
+    font-size: 1.15rem;
+    margin: 0;
+}
+
+.fondo .card-text {
+    margin: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* ---------- Formulario de editar / crear ---------- */
+.fila {
+    display: flex;
+    gap: 40px;
+    align-items: stretch;
+    flex-wrap: wrap;   /* en pantallas chicas se apila */
+}
+
+form {
+    flex: 0 0 420px;
+    max-width: 100%;
+}
+
+.model {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+}
+
+.model .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.model .card-img-top {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.model .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    header h2 { font-size: 32px; }
+    .principal { height: 220px; }
+    .categorias { flex-wrap: wrap; height: auto; }
+    .categorias a { margin-left: 0; }
+    form { flex: 1 1 100%; }
+    .descripcion { padding: 25px; }
+}
