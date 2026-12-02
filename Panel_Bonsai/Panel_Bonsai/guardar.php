@@ -1,34 +1,34 @@
 <?php
 require_once "conexion.php";
 
-$nombre       = $_POST["nombre"] ?? "";
-$precio       = $_POST["precio"] ?? 0;
-$detalle      = $_POST["detalle"] ?? "";
-$id_categoria = $_POST["id_categoria"] ?? 0;
-$imagen       = "";
+$id_categoria = $_POST['id_categoria'] ?? '';
+$nombre       = $_POST['nombre'] ?? '';
+$precio       = $_POST['precio'] ?? 0;
+$detalle      = $_POST['detalle'] ?? '';
+$imagen_url   = trim($_POST['imagen_url'] ?? '');
 
-if (!empty($_FILES["imagen"]["name"])) {
-    $archivo = basename($_FILES["imagen"]["name"]);
-    $destino = __DIR__ . "/img/" . $archivo;
-    if (move_uploaded_file($_FILES["imagen"]["tmp_name"], $destino)) {
-        $imagen = "img/" . $archivo;
+$imagen_final = '';
+
+// 1. Si el usuario subió un archivo desde su dispositivo/celular
+if (isset($_FILES['imagen']) && $_FILES['imagen']['error'] === UPLOAD_ERR_OK) {
+    $tipo_mime = mime_content_type($_FILES['imagen']['tmp_name']);
+    $permitidos = ['image/jpeg', 'image/png', 'image/webp'];
+
+    if (in_array($tipo_mime, $permitidos, true)) {
+        $binario = file_get_contents($_FILES['imagen']['tmp_name']);
+        $imagen_final = 'data:' . $tipo_mime . ';base64,' . base64_encode($binario);
     }
-} elseif (!empty($_POST["imagen_url"])) {
-    $imagen = trim($_POST["imagen_url"]);
+}
+// 2. Si no subió archivo pero pegó un enlace externo
+elseif ($imagen_url !== '') {
+    $imagen_final = $imagen_url;
 }
 
-try {
-    $consulta = $conexion->prepare(
-        "INSERT INTO productos (nombre, precio, detalle, imagen, id_categoria) VALUES (?, ?, ?, ?, ?)"
-    );
-    $consulta->bind_param("sdssi", $nombre, $precio, $detalle, $imagen, $id_categoria);
-    $consulta->execute();
-    $consulta->close();
+$stmt = $conexion->prepare(
+    "INSERT INTO productos (id_categoria, nombre, precio, detalle, imagen) VALUES (?, ?, ?, ?, ?)"
+);
+$stmt->bind_param("isdss", $id_categoria, $nombre, $precio, $detalle, $imagen_final);
+$stmt->execute();
 
-    header("Location: index.php");
-    exit;
-} catch (Exception $e) {
-    error_log("Error al guardar producto: " . $e->getMessage());
-    exit("Error: " . $e->getMessage());
-}
-?>
+header("Location: index.php");
+exit;
